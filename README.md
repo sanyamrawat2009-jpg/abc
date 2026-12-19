@@ -4,9 +4,11 @@ Python slash-command bot with utilities, moderation, support tickets, invite tra
 
 ## Free and premium features
 
-Basic commands are open to all members. `/access days` is bot-owner-only and grants or revokes temporary premium for the server; `/panel` shows status. Free servers can create up to 3 ticket panels; premium servers up to 10. `/announce` is premium-gated. Premium is currently granted manually—this project does not process payments or automatically unlock purchases.
+Basic commands are open to all members. `/access days` is bot-owner-only and grants/revokes temporary server-wide premium. `/premium_user member days` grants/revokes individual user premium; `/panel` gives the bot owner a button to open a grant/revoke form. `/ticket_setup` posts one panel with up to five ticket buttons; use `button1_roles`, `button2_roles`, etc. for multiple staff role mentions or IDs separated by commas. Free servers can create up to 3 panels; server-wide premium raises this to 10. Each button opens a private, category-named ticket visible to the opener, bot, and assigned staff roles. Premium moderation includes `/mute`, `/tempban`, `/warn`, `/warnings`, `/automod_setup`, and `/automod_disable`. Automod can delete configured blocked words and invite links, and remove spam; it can timeout spammers. `/announce` is also premium-gated. Premium is granted manually; payment processing is not included.
 
-Commands: `/help`, `/panel`, `/access`, `/ping`, `/serverinfo`, `/userinfo`, `/avatar`, `/membercount`, `/purge`, `/kick`, `/ban`, `/timeout`, `/slowmode`, `/poll`, `/welcome_set`, `/ticket_setup`, `/invites`, `/balance`, `/daily`, `/coinflip`, `/slots`, `/announce`.
+Commands: `/help`, `/panel`, `/access`, `/premium_user`, `/ping`, `/serverinfo`, `/userinfo`, `/avatar`, `/membercount`, `/purge`, `/kick`, `/ban`, `/timeout`, `/slowmode`, `/mute`, `/tempban`, `/warn`, `/warnings`, `/automod_setup`, `/automod_disable`, `/poll`, `/welcome_set`, `/ticket_setup`, `/invite_setup`, `/invites`, `/inviter`, `/balance`, `/daily`, `/coinflip`, `/slots`, `/announce`.
+
+`/ticket_setup` accepts `title`, `description`, up to five `buttonN` ticket types, matching `buttonN_roles` fields, and an optional destination `channel`. Put multiple role mentions or IDs in each `buttonN_roles`, separated by commas. `/invite_setup channel` enables live join announcements showing the invitee, inviter, and inviter's updated tracked count. `/invites [user]` checks a member's total, and `/inviter member` looks up a member's recorded inviter. Invite attribution is best-effort and only records joins while the bot is online with invite access.
 
 ## Deploy to Render Free
 
@@ -19,8 +21,8 @@ The app exposes `/health` on the Render-provided `PORT`; this is a health check,
 ## Discord setup
 
 1. Create a bot in the Discord Developer Portal and copy its token. Never put the real token in GitHub.
-2. Enable **Server Members Intent** under Bot → Privileged Gateway Intents. Grant **Manage Server** for invite tracking.
-3. Invite with `bot` and `applications.commands` scopes. Grant only required permissions: View Channels, Send Messages, Read Message History, Add Reactions, Manage Messages, Kick Members, Ban Members, Moderate Members, Manage Channels, and Manage Server. Put the bot role above members it moderates.
+2. Enable **Server Members Intent** and **Message Content Intent** under Bot → Privileged Gateway Intents. Message Content is needed for premium automod to inspect words/invite links/spam. Grant **Manage Server** for invite tracking.
+3. Invite with `bot` and `applications.commands` scopes. Grant only required permissions: View Channels, Send Messages, Read Message History, Add Reactions, Manage Messages, Kick Members, Ban Members, Moderate Members, Manage Channels, Manage Server, and Embed Links. Put the bot role above members it moderates.
 4. Set `OWNER_ID` to your numeric Discord user ID. In Render, enter both secrets as environment variables.
 
 Invite attribution is approximate and may miss vanity URLs, temporary/deleted invites, or concurrent joins.
